@@ -1,0 +1,38 @@
+{
+  "title": "Disproof of Question 6.6 on Transfer Krull Positive Semirings (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 disproof of Question 6.6 (ques:mixed) of Bilakanti, Gotti, Kandasamy, and Polo (On the bi-Krull property in positive semirings, arXiv:2611.38692, November 2026). Constructs a positive semiring S inside [0, infinity) distinct from N whose additive monoid (S, +) is free commutative (hence admits a divisor theory and is Krull) and whose nonzero multiplicative monoid S^bullet is reduced and half-factorial (hence transfer Krull), via a graded Laurent splitting tower embedded into R using positive transcendental generators. Verified in Lean 4 using only the three standard axioms (propext, Classical.choice, Quot.sound) with no sorry and no native_decide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "positive semirings",
+    "Krull monoids",
+    "transfer Krull monoids",
+    "half-factorial monoids",
+    "factorization theory",
+    "Laurent polynomials"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2611.38692",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.38692",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-319-65874-2_11",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Disproof of Question 6.6 on Transfer Krull Positive Semirings
+  description: >-
+    Lean 4.35.0 formalization disproving Question 6.6 (ques:mixed) of Bilakanti, Gotti, Kandasamy,
+    and Polo (On the bi-Krull property in positive semirings, arXiv:2611.38692, November 2026).
+    The formalization constructs a positive semiring S inside [0, infinity) distinct from N whose
+    additive monoid (S, +) is free commutative (hence admits a divisor theory and is Krull) and
+    whose nonzero multiplicative monoid S^bullet = (S \ {0}, *) is reduced and half-factorial
+    (hence transfer Krull). The construction uses an iterated Laurent polynomial UFD tower embedded
+    into R via positive transcendental generators, adjoining graded splitting layers
+    T^d * C(coeffFactor g h d * b) whenever a positive element has at least two prime factors.
+    All 5 compared theorems use only the three standard Lean axioms (propext, Classical.choice,
+    Quot.sound) with no sorry and no native_decide. The algebraic restriction of Question 6.6 and
+    the Section 6.1 algebraic question remain open.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.AC
+  msc2020:
+  - 13F15
+  - 16Y60
+  - 20M13
+  - 20M14
+sources:
+- title: >-
+    Disproof of Question 6.6 on transfer Krull positive semirings via a graded Laurent splitting
+    tower
+  type: original-proof
+  relationship: other
+  note: >-
+    Self-contained Lean 4.35.0 counterexample construction building an iterated Laurent polynomial
+    UFD tower embedded into R with positive transcendental generators and graded splitting bases.
+    Prior-art checks on 2026-12-02 across arXiv, OpenAlex, GitHub, Palomar, and LeftToSolve found
+    the source preprint arXiv:2611.38692 (posted 2026-11-28) and background literature on transfer
+    Krull monoids, with no prior resolution of Question 6.6; global novelty beyond searched indexed
+    sources as of 2026-12-02 is not claimed.
+- title: On the bi-Krull property in positive semirings
+  authors:
+  - Aaditya Bilakanti
+  - Felix Gotti
+  - Amrit Kandasamy
+  - Harold Polo
+  id: https://arxiv.org/abs/2611.38692
+  type: paper
+  location: Section 2, Section 6, and Question 6.6 (ques:mixed)
+  relationship: background
+  note: >-
+    Proves that the only positive semiring whose additive and nonzero multiplicative monoids are
+    both Krull is N, constructs an additive transfer Krull and multiplicative Krull counterexample
+    in Section 6.1, rules out polynomial semirings N[t] in Section 6.2, and asks Question 6.6
+    (ques:mixed), which this formalization refutes.
+- title: >-
+    Systems of Sets of Lengths: Transfer Krull Monoids Versus Weakly Krull Monoids
+  authors:
+  - Alfred Geroldinger
+  - Wolfgang A. Schmid
+  - Qinghai Zhong
+  id: https://doi.org/10.1007/978-3-319-65874-2_11
+  type: paper
+  location: Rings, Polynomials, and Modules (2017), pp. 191-235
+  relationship: background
+  note: >-
+    Background reference on transfer Krull monoids, transfer homomorphisms, and sets of lengths.
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/b96973f7c6bb00f2370f9d5171f83fe7127416d1/TruthMines/TransferKrullPositiveSemirings
+  relationship: adapts
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (snapshot
+    b96973f7c6bb00f2370f9d5171f83fe7127416d1) from which this standalone Lean 4.35.0
+    module-system package was extracted and adapted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 5 compared theorems in Challenge.lean
+    using only standard axioms [propext, Classical.choice, Quot.sound]. Disproves Question 6.6
+    (ques:mixed) of arXiv:2611.38692 by constructing a positive semiring S != N with free
+    commutative additive monoid (admitting a divisor theory and hence Krull) and reduced
+    half-factorial nonzero multiplicative monoid (hence transfer Krull). The algebraic restriction
+    of Question 6.6 and the Section 6.1 algebraic question remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, cross-vendor automated audits, and
+      port to standalone Lean 4.35.0 module syntax under human supervision.
+  notes: >-
+    Initial proof development, Lean 4 formalization, and automated read-only cross-vendor audits
+    were carried out under supervision of tomato414941 (upstream snapshot
+    b96973f7c6bb00f2370f9d5171f83fe7127416d1), then extracted and ported to standalone Lean
+    4.35.0 module syntax for Palomar Comparator verification.
+fidelity:
+  divergences: >-
+    Positive semirings are modeled as Subsemiring R satisfying IsPositiveSemiring (every element is
+    nonnegative), matching subsemirings of [0, infinity) containing 0 and 1 in Section 2 of
+    arXiv:2611.38692. Every monoid definition (IsDivisorHom, IsDivisorTheory, HasDivisorTheory,
+    IsKrullMonoid, IsTransferHom, IsTransferKrull, IsAtomicMonoid, IsHalfFactorial) explicitly
+    requires [CommMonoid M] [IsCancelMul M], matching the standing cancellative commutative monoid
+    convention of the paper. The counterexample uses transcendental real numbers and is stronger
+    than required by Question 6.6: (S, +) is free commutative with a divisor theory, and S^bullet
+    is reduced and half-factorial.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Automated cross-vendor mathematical fidelity and Lean hygiene audit
+  - Standalone packaging, axiom, and Palomar Comparator verification
+  notes: >-
+    No independent human peer review has been performed yet; tomato414941 supervised the workflow
+    as responsible author and maintainer. Independent cross-vendor read-only audits checked
+    definition fidelity against Section 2 and Section 6 of arXiv:2611.38692, cancellativity
+    hypotheses, non-vacuity, and proof soundness. All 5 compared theorems are checked by Lean
+    4.35.0 and verified by Palomar Comparator.
+alignment:
+  namespace: TransferKrullPositiveSemirings
+  statements:
+  - source: Refutation of Question 6.6 (ques:mixed) of arXiv:2611.38692
+    lean: TransferKrullPositiveSemirings.mixed_addKrull_mulTransferKrull_eq_nat_false
+    module: Challenge
+    status: proved
+    note: >-
+      Proves that a positive semiring S with Krull additive monoid and transfer Krull nonzero
+      multiplicative monoid need not equal N.
+  - source: Existential counterexample to Question 6.6 (ques:mixed)
+    lean: TransferKrullPositiveSemirings.exists_addKrull_mulTransferKrull_positiveSemiring_ne_nat
+    module: Challenge
+    status: proved
+    note: >-
+      Exhibits S : Subsemiring R with IsPositiveSemiring S, S != N, IsKrullMonoid (Multiplicative
+      S), and IsTransferKrull (NonzeroMonoid S).
+  - source: Stronger counterexample with free additive monoid and reduced half-factorial S^bullet
+    lean: TransferKrullPositiveSemirings.exists_addFree_mulHalfFactorial_positiveSemiring_ne_nat
+    module: Challenge
+    status: proved
+    note: >-
+      Exhibits S != N with (S, +) isomorphic to a free commutative monoid, HasDivisorTheory
+      (Multiplicative S), IsReducedMonoid (NonzeroMonoid S), and IsHalfFactorial (NonzeroMonoid S).
+  - source: Named wrapper refuting MixedAdditiveKrullMultiplicativeTransferKrull
+    lean: TransferKrullPositiveSemirings.mixedAdditiveKrullMultiplicativeTransferKrull_disproved
+    module: Challenge
+    status: proved
+    note: Proves not MixedAdditiveKrullMultiplicativeTransferKrull.
+  - source: Named wrapper proving AddFreeMulHalfFactorialPositiveSemiringExists
+    lean: TransferKrullPositiveSemirings.addFreeMulHalfFactorialPositiveSemiringExists_proved
+    module: Challenge
+    status: proved
+    note: Proves AddFreeMulHalfFactorialPositiveSemiringExists.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).

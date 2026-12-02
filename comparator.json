@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TransferKrullPositiveSemirings.mixed_addKrull_mulTransferKrull_eq_nat_false",
+    "TransferKrullPositiveSemirings.exists_addKrull_mulTransferKrull_positiveSemiring_ne_nat",
+    "TransferKrullPositiveSemirings.exists_addFree_mulHalfFactorial_positiveSemiring_ne_nat",
+    "TransferKrullPositiveSemirings.mixedAdditiveKrullMultiplicativeTransferKrull_disproved",
+    "TransferKrullPositiveSemirings.addFreeMulHalfFactorialPositiveSemiringExists_proved"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
